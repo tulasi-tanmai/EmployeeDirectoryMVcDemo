@@ -1,0 +1,32 @@
+@using EmployeeDirectoryMVcDemo.Models
+@model IEnumerable<EmployeeDirectoryMVcDemo.Models.Employee>
+ @{ViewData["Title"] = "Index";}
+<h1>Employee Directory</h1>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Join Date</th>
+            <th>Salary</th>
+        </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>@t.Name</td>
+                    <td>@t.Email</td>
+                    <td>@t.JoinDate.ToShortDateString()</td>
+                    <td>@t.Salary</td>
+
+                </tr>
+            }
+
+        </tbody>
+        </table>
